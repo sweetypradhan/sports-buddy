@@ -1,0 +1,254 @@
+/* ============================
+   GENERAL STYLES & WAVY BACKGROUND
+   ============================ */
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.login-page-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  background-color: #f3e8ff; /* Light lavender background */
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3e%3cpath fill='%23e6d9ff' fill-opacity='1' d='M0,128L48,117.3C96,107,192,85,288,106.7C384,128,480,192,576,197.3C672,203,768,149,864,149.3C960,149,1056,203,1152,213.3C1248,224,1344,192,1392,176L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3e%3c/path%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: bottom;
+  background-size: cover;
+}
+
+
+/* ============================
+   MAIN LOGIN CARD (GLASSMORPHISM)
+   ============================ */
+.login-card {
+  display: flex;
+  width: 100%;
+  max-width: 900px;
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(25px); /* This creates the frosted glass effect */
+  -webkit-backdrop-filter: blur(25px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px 0 rgba(125, 76, 255, 0.2);
+  overflow: hidden;
+  animation: fadeIn 0.8s ease-out;
+  max-height: 600px;
+  margin-top: -60px;
+}
+
+/* ============================
+   LEFT: FORM CONTAINER
+   ============================ */
+.form-section {
+  flex: 1;
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.form-section h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #4b0082;
+  margin-bottom: 0.5rem;
+}
+
+.form-section .subtitle {
+  color: #6a5acd;
+  margin-bottom: 2rem;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #333;
+}
+
+.input-group {
+    position: relative;
+    margin-bottom: 1.25rem;
+}
+
+
+input[type="email"],
+input[type="password"] {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #dcdcdc;
+  /* background: #f9f9f9; */
+  
+  transition: 0.2s ease;
+}
+
+input[type="email"]:focus,
+input[type="password"]:focus {
+  outline: none;
+  border-color: #7d4cff;
+  box-shadow: 0px 0px 8px rgba(125, 76, 255, 0.4);
+}
+
+.forgot-password {
+  display: block;
+  text-align: right;
+  margin-top: -10px;
+  margin-bottom: 1.5rem;
+  font-size: 0.85rem;
+  color: #7d4cff;
+  text-decoration: none;
+}
+.forgot-password:hover {
+  text-decoration: underline;
+}
+
+/* ============================
+   BUTTONS
+   ============================ */
+.login-btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #7d4cff, #9b59b6);
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.login-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0px 10px 20px rgba(125, 76, 255, 0.3);
+}
+
+.login-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* ============================
+   SOCIAL LOGIN
+   ============================ */
+.divider {
+  text-align: center;
+  margin: 1.5rem 0;
+  color: #aaa;
+  font-weight: 500;
+}
+
+.social-login-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.social-btn {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  background-color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.social-btn:hover {
+  background-color: #f7f7f7;
+}
+
+.social-btn img {
+  width: 20px;
+  height: 20px;
+}
+
+/* ============================
+   SIGN UP LINK
+   ============================ */
+.signup-text {
+  text-align: center;
+  margin-top: 1.5rem;
+  color: #555;
+}
+
+.signup-text a {
+  font-weight: bold;
+  color: #7d4cff;
+  text-decoration: none;
+}
+.signup-text a:hover {
+  text-decoration: underline;
+}
+
+/* ============================
+   RIGHT: IMAGE SECTION
+   ============================ */
+.image-section {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  background: linear-gradient(160deg, #9b59b6, #7d4cff);
+}
+
+.image-section img {
+  width: 100%;
+  max-width: 380px;
+  height: 500px;
+  border-radius: 15px;
+  object-fit: cover;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* ============================
+   ANIMATION & RESPONSIVENESS
+   ============================ */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 900px) {
+  .login-card {
+    flex-direction: column-reverse;
+    max-width: 450px;
+    
+  }
+  .form-section h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #4b0082;
+    margin-bottom: 0.5rem;
+}
+
+
+  .form-section {
+    padding: 2rem;
+  }
+
+  .image-section {
+    padding: 2rem 1rem;
+  }
+}

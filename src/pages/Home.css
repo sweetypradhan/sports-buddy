@@ -1,0 +1,328 @@
+/* src/pages/Home.css */
+:root {
+  --primary-bg: #0f172a; 
+  --secondary-bg: #1e293b; 
+  --accent-color: #38bdf8; 
+  --highlight-color: #fde047; 
+  --text-light: #e0e7ff; 
+  --text-dark: #333;
+  --purple-accent: #8b5cf6;
+  --pink-accent: #ec4899;
+}
+
+/* --- HOME PAGE CONTAINER --- */
+.home-container {
+  width: 100%;
+  max-width: 100%;
+  margin: auto;
+  padding: 0;
+  overflow-x: hidden;
+  background-color: #111827; 
+}
+
+
+/* --- HERO SECTION --- */
+.hero-section {
+  max-height: 700px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  background: linear-gradient(135deg, var(--primary-bg), var(--secondary-bg)); 
+  border-radius: 0px;
+  padding: 4rem 3rem;
+  color: var(--text-light);
+  gap: 3rem;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInMoveUp 0.8s ease-out forwards;
+}
+
+@keyframes fadeInMoveUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-content {
+  flex: 1;
+  min-width: 300px;
+}
+
+.hero-tag {
+  font-size: 0.9rem;
+  letter-spacing: 3px;
+  color: var(--highlight-color);
+  font-weight: 600;
+  display: inline-block;
+  margin-bottom: 1rem;
+  animation: tagFadeIn 1s ease-out 0.2s forwards;
+  opacity: 0;
+}
+
+@keyframes tagFadeIn {
+  to { opacity: 1; }
+}
+
+.hero-title {
+  font-size: 3.5rem;
+  font-weight: 900;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.highlight {
+  color: var(--accent-color);
+  text-shadow: 0 0 8px rgba(56, 189, 248, 0.5);
+}
+
+.hero-sub {
+  margin: 1.5rem 0 2.5rem;
+  font-size: 1.1rem;
+  color: var(--text-light);
+  opacity: 0.8;
+  max-width: 500px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.hero-buttons a {
+  padding: 1rem 1.8rem;
+  border-radius: 50px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.hero-btn-primary {
+  background: var(--accent-color);
+  color: var(--primary-bg);
+  box-shadow: 0 4px 15px rgba(56, 189, 248, 0.4); 
+}
+
+.hero-btn-primary:hover {
+  background: #0ea5e9;
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 8px 20px rgba(56, 189, 248, 0.6);
+}
+
+.hero-btn-secondary {
+  border: 2px solid var(--highlight-color);
+  color: var(--highlight-color);
+}
+
+.hero-btn-secondary:hover {
+  background: var(--highlight-color);
+  color: var(--primary-bg);
+  transform: translateY(-5px) scale(1.02);
+  border-color: var(--highlight-color);
+  box-shadow: 0 4px 15px rgba(253, 224, 71, 0.3);
+}
+
+.hero-image {
+  flex: 1;
+  min-width: 300px;
+  max-width: 50%;
+  margin-top: -20px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.hero-image img {
+  width: 90%;
+  max-width: 600px;
+  height: auto;
+  border-radius: 0;
+  object-fit: cover;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+
+/* --- UPDATED: SECTION TITLE (FOR SPORTS SCROLLER) --- */
+.section-title {
+  padding-top: 5rem; 
+  margin-bottom: 4rem;
+  font-size: 2.8rem;
+  font-weight: 900;
+  text-align: center; 
+  position: relative;
+  letter-spacing: -1px;
+  animation: slideInTitle 0.8s ease-out 0.3s backwards;
+
+  /* --- STYLE CHANGE --- */
+  color: #E5E7EB; 
+  background: none; 
+  background-clip: unset;
+  -webkit-text-fill-color: unset;
+}
+
+
+
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 4px;
+  background: linear-gradient(90deg, #6366f1, #ec4899);
+  border-radius: 2px;
+  animation: expandLine 0.6s ease-out 0.8s backwards;
+}
+
+@keyframes slideInTitle {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes expandLine {
+  from { width: 0; }
+  to { width: 120px; }
+}
+
+
+.sports-scroller {
+  background: transparent; 
+  padding: 2rem 0 5rem; 
+  overflow: hidden;
+  position: relative;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+}
+
+.scroller-track {
+  display: flex;
+  width: calc(280px * 14);
+  animation: scroll 35s linear infinite;
+}
+
+@keyframes scroll {
+  from { transform: translateX(0); }
+  to {
+    transform: translateX(calc(-280px * 7));
+  }
+}
+
+.sports-scroller:hover .scroller-track {
+  animation-play-state: paused;
+}
+
+/* --- SPORT CARD --- */
+.sport-card {
+  width: 260px;
+  height: 350px;
+  margin: 0 10px;
+  flex-shrink: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  text-decoration: none;
+
+  /* --- STYLE CHANGE --- */
+  box-shadow: 0 8px 25px rgba(0,0,0,0.4); /* Darker shadow */
+  border: 1px solid rgba(255, 255, 255, 0.1); 
+}
+
+.sport-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+}
+
+.sport-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.sport-card:hover img {
+  transform: scale(1.1);
+}
+
+.sport-card-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1.5rem 1rem;
+  background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+}
+
+.sport-card-title {
+  color: white;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+}
+
+
+/* --- RESPONSIVE ADJUSTMENTS--- */
+@media (max-width: 992px) {
+  .hero-section {
+    padding: 3rem 2rem;
+  }
+  .hero-title {
+    font-size: 2.5rem;
+  }
+  .hero-image {
+    max-width: 100%;
+    justify-content: center;
+    margin-top: 2rem;
+  }
+  .section-title {
+    font-size: 2.2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-section {
+    flex-direction: column;
+    text-align: center;
+    min-height: auto;
+    padding-bottom: 4rem;
+  }
+  .hero-content {
+    min-width: 100%;
+  }
+  .hero-sub {
+    margin: 1rem auto 2rem;
+  }
+  .hero-buttons {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .section-title {
+    font-size: 2rem;
+    padding-top: 3rem; 
+  }
+  .scroller-track {
+    width: calc(240px * 14);
+    animation-duration: 30s;
+  }
+  @keyframes scroll {
+    to { transform: translateX(calc(-240px * 7)); }
+  }
+  .sport-card {
+    width: 220px;
+    height: 300px;
+  }
+}

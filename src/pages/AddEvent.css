@@ -1,0 +1,244 @@
+/* ============================
+   ADD EVENT PAGE WRAPPER & BACKGROUND
+   ============================ */
+.add-event-page {
+  min-height: 100vh;
+  padding: 20px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-image:
+    linear-gradient(rgba(12, 12, 29, 0.8), rgba(12, 12, 29, 0.8)),
+    url('https://images.unsplash.com/photo-1430232324554-8f4aebd06683?q=80&w=1332&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  overflow: hidden;
+}
+
+/* ============================
+   FORM CARD STYLING (WIDER)
+   ============================ */
+.add-event-card {
+  width: 100%;
+  max-width: 850px; 
+  padding: 0.5rem 3rem 2rem ; 
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  color: #fff;
+}
+
+
+.add-event-card h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 0.5rem;
+  
+  /* --- Gradient Background (Pink and Blue Blend) --- */
+  background: linear-gradient(90deg, #38bdf8, #ff69b4); /* Sky Blue to Hot Pink */
+  
+  /* Apply gradient to text */
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  
+  /* Use a subtle shadow since the gradient is handling the primary effect */
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.3); 
+}
+
+.header-icon {
+  font-size: 2rem;
+  color: #38bdf8;
+  -webkit-text-fill-color: initial;
+
+  display: inline-block;   
+
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+
+.header-subtitle {
+  font-size: 1.1rem;
+  font-weight: 600;
+  /* Reduced margin-left to center the subtitle better relative to the title */
+  margin-left: 0; 
+  margin-bottom: 3rem;
+  text-align: center; /* Center the subtitle text */
+  
+  background: linear-gradient(135deg, #29fcc4, #00d4ff);
+  
+  -webkit-background-clip: text;
+  background-clip: text;
+  
+  -webkit-text-fill-color: transparent;
+  /* Removing text-fill-color: transparent; from here as it's not needed if -webkit- is used and the icon is fixed */
+}
+
+
+
+
+/* ============================
+   INPUT, SELECT & TEXTAREA STYLING
+   ============================ */
+.form-group {
+  margin-bottom: 1.75rem;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 0.3rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 1rem;
+  color: #fff;
+  background-color: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.form-select {
+  appearance: none;
+  background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23FFFFFF%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E');
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: .65em auto;
+}
+.form-select option {
+  background-color: #1d2b64;
+  color: #fff;
+}
+
+.form-textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: #00d4ff;
+  box-shadow: 0 0 0 4px rgba(0, 212, 255, 0.25);
+}
+
+
+/* ============================
+   TWO-COLUMN ROW LAYOUT
+   ============================ */
+.form-row {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.form-row .form-group {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+
+/* ============================
+   BUTTON STYLING
+   ============================ */
+.add-event-button {
+  width: 100%;
+  padding: 16px;
+  margin-top: 1.5rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #0d0d2b;
+  background: linear-gradient(135deg, #29fcc4, #00d4ff);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+}
+
+.add-event-button:hover:not(:disabled) {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+}
+
+.add-event-button:active:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.add-event-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+/* ============================
+   ANIMATIONS
+   ============================ */
+.animate-card {
+  animation: floatUp 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes floatUp {
+  from { opacity: 0; transform: translateY(60px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-form-element {
+  opacity: 0;
+  animation: fadeInSlideUp 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* Adjusted animation delays for the new layout */
+.add-event-card > .animate-form-element:nth-child(2) { animation-delay: 0.2s; }
+.add-event-card > .animate-form-element:nth-child(3) { animation-delay: 0.3s; }
+.add-event-card > .animate-form-element:nth-child(4) { animation-delay: 0.4s; }
+.add-event-card > .animate-form-element:nth-child(5) { animation-delay: 0.5s; }
+.add-event-card > .animate-form-element:nth-child(6) { animation-delay: 0.6s; }
+.add-event-card > .animate-form-element:nth-child(7) { animation-delay: 0.7s; }
+
+@keyframes fadeInSlideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+/* ============================
+   RESPONSIVE DESIGN
+   ============================ */
+@media (max-width: 800px) { /* Adjusted breakpoint */
+  .add-event-card {
+    padding: 2rem 1.5rem;
+  }
+  .add-event-card h2 {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+  }
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+    margin-bottom: 0;
+  }
+  .form-row .form-group {
+    margin-bottom: 1.75rem;
+  }
+}

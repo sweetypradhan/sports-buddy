@@ -1,0 +1,253 @@
+/* src/pages/AdminDashboard.css */
+
+/* --- Main Container & Theme --- */
+:root {
+  --admin-bg: #f4f7fc;
+  --admin-card-bg: #ffffff;
+  --admin-primary-color: #4a5568;
+  --admin-secondary-color: #718096;
+  --admin-accent-color: #3b82f6; /* Blue for primary actions */
+  --admin-edit-color: #8A2BE2; /* Purple for edit actions */
+  --admin-edit-hover: #7b24cb;
+  --admin-danger-color: #ef4444; /* Red for delete actions */
+  --admin-danger-hover: #dc2626;
+  --admin-border-color: #e2e8f0;
+  --admin-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.admin-dashboard-container {
+  padding: 2rem;
+  background-color: var(--admin-bg);
+  min-height: 100vh;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Header Section --- */
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.admin-header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--admin-primary-color);
+}
+
+.admin-header p {
+  font-size: 1rem;
+  color: var(--admin-secondary-color);
+}
+
+/* --- Buttons --- */
+.admin-logout-btn {
+  background-color: var(--admin-accent-color);
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.admin-logout-btn:hover {
+  background-color: #2563eb;
+  transform: translateY(-2px);
+  box-shadow: var(--admin-shadow);
+}
+
+.admin-edit-btn, .admin-delete-btn {
+  color: white;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s ease-in-out;
+}
+
+/* --- NEW: Edit Button Style --- */
+.admin-edit-btn {
+  background-color: var(--admin-edit-color);
+}
+
+.admin-edit-btn:hover {
+  background-color: var(--admin-edit-hover);
+}
+
+.admin-delete-btn {
+  background-color: var(--admin-danger-color);
+}
+
+.admin-delete-btn:hover {
+  background-color: var(--admin-danger-hover);
+}
+
+
+/* --- Content Sections --- */
+.admin-section {
+  background-color: var(--admin-card-bg);
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: var(--admin-shadow);
+  margin-bottom: 2rem;
+}
+
+.admin-section h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--admin-primary-color);
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--admin-border-color);
+  padding-bottom: 1rem;
+}
+
+/* --- Tables --- */
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.admin-table th, .admin-table td {
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--admin-border-color);
+  vertical-align: middle; /* Ensures content is vertically aligned */
+}
+
+.admin-table thead {
+  background-color: #f8fafc;
+}
+
+.admin-table th {
+  font-weight: 600;
+  color: var(--admin-secondary-color);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.admin-table tbody tr {
+  transition: background-color 0.2s ease-in-out;
+}
+
+.admin-table tbody tr:hover {
+  background-color: #f9fafb;
+}
+
+.admin-table td {
+  color: var(--admin-primary-color);
+}
+
+/* --- NEW: Actions Cell Styling --- */
+.admin-table td.actions-cell {
+  display: flex;
+  gap: 0.5rem; /* Adds space between buttons */
+  flex-wrap: wrap; /* Allows buttons to wrap on very small screens */
+}
+
+
+/* --- HIGHLIGHTED: Role Styles --- */
+.role-admin, .role-user {
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: inline-block;
+  text-transform: capitalize;
+}
+
+.role-admin {
+  background-color: #fef2f2; /* Light Red */
+  color: #991b1b; /* Dark Red */
+}
+
+.role-user {
+  background-color: #eff6ff; /* Light Blue */
+  color: #1d4ed8; /* Dark Blue */
+}
+
+.no-data-message {
+  color: var(--admin-secondary-color);
+  padding: 2rem;
+  text-align: center;
+}
+
+/* --- Responsive Design --- */
+
+/* For Tablets and smaller devices */
+@media (max-width: 1024px) {
+  .admin-dashboard-container { padding: 1.5rem; }
+  .admin-header h1 { font-size: 1.75rem; }
+}
+
+/* For Mobile Devices */
+@media (max-width: 768px) {
+  .admin-dashboard-container { padding: 1rem; }
+
+  .admin-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .admin-section { padding: 1rem; }
+
+  /* --- Responsive Table Magic --- */
+  .admin-table thead {
+    display: none; /* Hide the table headers */
+  }
+
+  .admin-table tr {
+    display: block;
+    border: 1px solid var(--admin-border-color);
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    padding: 1rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  }
+  
+  .admin-table tbody tr:hover {
+    background-color: var(--admin-card-bg);
+  }
+
+  .admin-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0.5rem;
+    border-bottom: 1px solid #f3f4f6;
+    text-align: right;
+  }
+
+  .admin-table td:last-child {
+    border-bottom: none;
+  }
+  
+  /* Add headers back as labels using ::before pseudo-element */
+  .admin-table td::before {
+    content: attr(data-label); /* Get text from data-label attribute */
+    font-weight: 600;
+    color: var(--admin-secondary-color);
+    text-align: left;
+    margin-right: 1rem;
+    flex-shrink: 0; /* Prevents the label from shrinking */
+  }
+  
+  /* --- FIX: Ensure buttons in actions cell align properly on mobile --- */
+  .admin-table td.actions-cell {
+    justify-content: flex-end; /* Align buttons to the right */
+  }
+
+  .admin-table td.actions-cell::before {
+    margin-right: auto; /* Push the buttons to the right */
+  }
+}

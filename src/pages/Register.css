@@ -1,0 +1,194 @@
+/* ============================
+   REGISTER PAGE WRAPPER & BACKGROUND 
+   ============================ */
+.register-page-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, #1d2b64 0%, #0d0d2b 100%);
+  overflow: hidden;
+  margin-top: -30px;
+}
+
+/* ============================
+   FORM CARD STYLING
+   ============================ */
+.register-form-card {
+  width: 100%;
+  max-width: 500px;
+  padding: 2.5rem 2.5rem 3rem 2.5rem;
+  background: rgba(255, 255, 255, 0.05); 
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border-radius: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 35px 0 rgba(0, 0, 0, 0.4);
+  color: #fff;
+}
+
+.register-form-card h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 0.75rem;
+  color: #fff;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+}
+
+.register-form-card .subtitle {
+  text-align: center;
+  margin-bottom: 3rem; 
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+
+/* ============================
+   INPUT & FLOATING LABEL STYLING (IMPROVED STYLES)
+   ============================ */
+.input-group {
+  position: relative;
+  margin-bottom: 2.2rem; 
+}
+
+.input-group input {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 1rem;
+  color: #fff;
+  background-color: rgba(0, 0, 0, 0.2); 
+  border: 1px solid rgba(255, 255, 255, 0.2); 
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: #29fcc4;
+  box-shadow: 0 0 0 4px rgba(41, 252, 196, 0.2);
+}
+
+.input-group label {
+  position: absolute;
+  top: 15px;
+  left: 16px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.6);
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+/* The floating label animation */
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label {
+  top: -12px; 
+  left: 12px;
+  font-size: 0.8rem;
+  font-weight: 600; 
+  padding: 3px 8px;  
+  background: #00d4ff; 
+  color: #0d0d2b; 
+  border-radius: 8px;
+  letter-spacing: 0.5px; 
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Hide the placeholder */
+.input-group input::placeholder {
+  color: transparent;
+}
+
+
+/* ============================
+   TWO-COLUMN ROW LAYOUT
+   ============================ */
+.form-row {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.form-row .input-group {
+  flex: 1;
+}
+
+
+/* ============================
+   BUTTON STYLING 
+   ============================ */
+.register-button {
+  width: 100%;
+  padding: 16px;
+  margin-top: 1.5rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1d2b64; 
+  background: linear-gradient(135deg, #29fcc4, #00d4ff);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+}
+
+.register-button:hover:not(:disabled) {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+}
+
+.register-button:active:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.35);
+}
+
+.register-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+/* ============================
+   ANIMATIONS 
+   ============================ */
+.animate-card {
+  animation: floatUp 0.8s ease-out forwards;
+}
+
+@keyframes floatUp {
+  from { opacity: 0; transform: translateY(50px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.animate-form-element {
+  opacity: 0;
+  animation: fadeInSlideUp 0.6s ease-out forwards;
+}
+
+.register-form-card > .animate-form-element:nth-child(3) { animation-delay: 0.2s; }
+.register-form-card > .animate-form-element:nth-child(4) { animation-delay: 0.3s; }
+.register-form-card > .animate-form-element:nth-child(5) { animation-delay: 0.4s; }
+.register-form-card > .animate-form-element:nth-child(6) { animation-delay: 0.5s; }
+.register-form-card > .animate-form-element:nth-child(7) { animation-delay: 0.6s; }
+
+@keyframes fadeInSlideUp {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+/* ============================
+   RESPONSIVE DESIGN
+   ============================ */
+@media (max-width: 500px) {
+  .register-form-card {
+    padding: 2rem 1.5rem;
+  }
+  .register-form-card h2 {
+    font-size: 2rem;
+  }
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+}

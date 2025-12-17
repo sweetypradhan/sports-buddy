@@ -1,0 +1,30 @@
+/* src/styles/main.css */
+
+* { box-sizing: border-box; }
+html,body,#root { height: 100%; margin: 0; font-family: Inter, Arial, sans-serif; color: #222; background: #f6f8fb; }
+.container { max-width: 1100px; margin: 0 auto; padding: 1rem; }
+
+/* Target the main document scrollbar */
+body::-webkit-scrollbar {
+  width: 10px; /* Width of the entire scrollbar */
+  height: 10px;
+}
+
+/* The track (the background of the scrollbar) */
+body::-webkit-scrollbar-track {
+  background: #252525; 
+  border-radius: 5px;
+}
+
+/* The thumb (the draggable element) */
+body::-webkit-scrollbar-thumb {
+  background: #444; 
+  border-radius: 0px;
+  border: 2px solid #252525; 
+}
+
+/* Thumb hover state */
+body::-webkit-scrollbar-thumb:hover {
+  background: #666; 
+}
+

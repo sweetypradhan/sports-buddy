@@ -1,70 +1,126 @@
-# Getting Started with Create React App
+# SportsBuddy
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+**SportsBuddy** is a modern full-stack web application designed to connect sports enthusiasts in real-time. Users can create and join sports events, manage friendships through a buddy system, and chat with their buddies. The platform also provides administrative functionalities to manage users, events, and sports-related data.
 
-## Available Scripts
+Built with **React.js** for the frontend and **Firebase** for backend services, SportsBuddy emphasizes responsive design, user-friendly interactions, and real-time data updates.
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### User Features
+- **Authentication:** Users can register and log in using email and password.
+- **Profile Management:** Users can create, view, and edit their profiles, including:
+  - Name, email, city, and area.
+  - Profile picture and bio.
+  - Favorite sport and skill level.
+- **Buddy System:**
+  - Send, accept, and reject buddy requests.
+  - View friends list.
+  - Real-time messaging with buddies.
+- **Event Management:**
+  - Create, edit, and view sports events.
+  - Search events by city, area, or sport category.
+  - View events created by other users.
+- **Chat System:**
+  - Real-time one-on-one chat between buddies.
+  - Only participants can access messages.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### Admin Features
+- Admin users can manage:
+  - Users (view, delete)
+  - Events (moderate, delete)
+  - Master data: sports categories, cities, areas
+- Admin-only privileges are enforced via Firebase security rules.
 
-### `npm test`
+### UI/UX
+- Responsive layout compatible with desktop and mobile devices.
+- Animated forms and cards.
+- SweetAlert2 notifications for key actions (e.g., buddy requests, event updates).
+- Clean and organized design for easy navigation.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+---
 
-### `npm run build`
+## Firebase Setup
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+1. **Authentication:**
+   - Enable Email & Password authentication in Firebase Console.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+2. **Firestore Collections:**
+   - `users`: Stores user profiles and buddy relationships.
+   - `events`: Stores sports events.
+   - `chats`: Stores chat rooms and messages.
+   - `sports_categories`, `cities`, `areas`: Master data for dropdowns in forms.
+   - `admins`: Admin user credentials.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+3. **Firebase Storage:**
+   - Used for uploading and storing profile images and event images.
 
-### `npm run eject`
+4. **Security Rules:**
+   - Users can only edit their own profile or manage friendships.
+   - Events can only be updated or deleted by the creator or admin.
+   - Chats can only be accessed by participants.
+   - Admin-only access for master data (sports, cities, areas).
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```javascript
+// Example snippet of Firestore rules
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() { ... }
+    function isOnlyChangingAttendees(requestData, resourceData) { ... }
+    function isChatParticipant(chatId) { ... }
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+    match /users/{userId} { ... }
+    match /events/{eventId} { ... }
+    match /sports_categories/{id} { ... }
+    match /cities/{id} { ... }
+    match /areas/{id} { ... }
+    match /chats/{chatId} { ... }
+  }
+}
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Project Structure
 
-## Learn More
+sports-buddy/
+│
+├── public/                  # Static assets
+│   └── default-avatar.png
+├── src/
+│   ├── components/          # Reusable UI components
+│   │   ├── Footer.jsx
+│   │   ├── Navbar.jsx
+│   │   ├── EventCard.jsx
+│   │   └── ScrollToTop.jsx
+│   │
+│   ├── pages/               # Main pages mapped to routes
+│   │   ├── Home.jsx
+│   │   ├── Register.jsx
+│   │   ├── Login.jsx
+│   │   ├── Dashboard.jsx
+│   │   ├── Profile.jsx
+│   │   ├── EditProfile.jsx
+│   │   ├── UserProfile.jsx
+│   │   ├── ViewUser.jsx
+│   │   ├── AddEvent.jsx
+│   │   ├── EventDetails.jsx
+│   │   ├── EditEvent.jsx
+│   │   ├── Friends.jsx
+│   │   └── Chat.jsx
+│   │
+│   ├── services/           # Firebase services and helper functions
+│   │   ├── firebase.js
+│   │   └── buddyService.js
+│   │
+│   ├── App.jsx             # Main app with routes
+│   └── index.jsx           # React entry point
+│
+├── package.json
+└── README.md
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Admin login data:-
+Email: sweetypradhan@gmail.com
+Password: 000000
 
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
